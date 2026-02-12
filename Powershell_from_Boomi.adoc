@@ -1,0 +1,36 @@
+= PowerShell from Boomi
+
+Running PowerShell from Boomi is possible when you need to reach data that cannot be retrieved otherwise. For example, computer resources or network information, etc.
+
+== Simple Example
+
+Below is a simple example that fetches the name of a computer's disk.
+
+=== Diagram of the Process
+image::process.png[]
+
+* The PowerShell script is written to a disk.  
+  _You can also use an existing script that's already on the disk, but you could create one like this._
+* With a System Command you can execute PowerShell.exe and pass it the required parameters.
+* The result is read from the result.txt file created by the script.
+
+=== Script
+The PowerShell script is placed inside the message body.
+
+* The script must write its output somewhere. Boomi does not automatically display a return value except in the log. Encoding considerations are also taken into account.
+
+image::skripti.png[]
+
+=== How to Run the Script
+When executing the script, pay attention to setting the necessary parameters.
+
+* Example: bypassing the Execution Policy.  
+* The process always starts from the Atom's working directory.  
+  _It's best to use absolute paths._
+
+image::ajetaan.png[]
+
+=== Result
+Finally, the desired output is obtained from the file. Here is the server's disk name (1 TB Corsair MX500 SSD).
+
+image::tulos.png[]
